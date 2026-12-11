@@ -1,0 +1,22 @@
+{
+  "topic": "Should employers adopt a four-day work week?",
+  "format": "op-ed",
+  "target_words": 800,
+  "source_count": 5,
+  "citation_style": "harvard",
+  "audience": "general readers of a major newspaper",
+  "angle": null,
+  "position": {
+    "id": "P1",
+    "name": "Shorter weeks pay off",
+    "summary": "Cutting hours at full pay holds output steady while sharply reducing burnout and resignations. Firms that try it rarely go back.",
+    "arguments": [
+      "Output holds in most trials",
+      "Attrition and sick days fall",
+      "A recruiting edge in tight labour markets"
+    ]
+  },
+  "created": "2026-12-11",
+  "slug": "sample-four-day-week",
+  "run_dir": "(sample)"
+}

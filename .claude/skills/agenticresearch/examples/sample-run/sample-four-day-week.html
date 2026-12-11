@@ -1,0 +1,314 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Should employers adopt a four-day work week? · research brief</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=block"><style>/* agenticresearch: print stylesheet for overview.pdf and the research brief (Chrome headless / WeasyPrint).
+   Letter and "Should employers adopt a four-day work week?" are filled in by arx.py; "Inter", "Avenir Next", "Helvetica Neue", Arial, sans-serif inside @page is inlined. */
+
+@page {
+  size: Letter;
+  margin: 0.75in 0.75in 0.7in;
+  @top-left {
+    content: "Should employers adopt a four-day work week?";
+    font: 500 7.5pt "Inter", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+    color: #9a97ad;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    vertical-align: bottom;
+    padding-bottom: 10pt;
+  }
+  @bottom-right {
+    content: counter(page);
+    font: 600 8pt "Inter", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+    color: #6c6884;
+    vertical-align: top;
+    padding-top: 10pt;
+  }
+}
+
+@page :first {
+  @top-left { content: none; }
+}
+
+
+
+:root {
+  --ink: #17142b;
+  --ink-2: #3a3654;
+  --muted: #6c6884;
+  --rule: #e3e0ec;
+  --paper: #ffffff;
+  --tint: #f6f4fb;
+  --accent: #6d28d9;
+  --accent-2: #8b5cf6;
+  --accent-3: #c4b5fd;
+  --accent-soft: #efeafd;
+  --band: #15122a;
+  --serif: "Newsreader", "Iowan Old Style", "Charter", "Georgia", serif;
+  --sans: "Inter", "Avenir Next", "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 9.6pt/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+p { margin: 0 0 0.5em; }
+
+/* ─────────── Title band ─────────── */
+
+.band {
+  background: var(--band);
+  background-image: radial-gradient(circle at 92% 0%, rgba(139, 92, 246, 0.55), rgba(21, 18, 42, 0) 55%);
+  color: #fff;
+  border-radius: 10pt;
+  padding: 20pt 24pt 18pt;
+  margin-bottom: 20pt;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 7pt;
+  font: 600 7.4pt var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c4b5fd;
+  margin-bottom: 12pt;
+}
+
+.kicker .mark {
+  display: inline-block;
+  width: 14pt;
+  height: 14pt;
+  border-radius: 4pt;
+  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+  color: #fff;
+  font: 700 8pt/14pt var(--sans);
+  text-align: center;
+  letter-spacing: 0;
+}
+
+.band h1 {
+  font: 500 24pt/1.12 var(--serif);
+  letter-spacing: -0.01em;
+  margin: 0 0 10pt;
+  text-wrap: balance;
+}
+
+.band .sub {
+  font: 400 11pt/1.45 var(--serif);
+  color: #e4defa;
+  margin: 0 0 12pt;
+  max-width: 6.2in;
+}
+
+.band .sub span {
+  display: block;
+  font: 600 6.8pt var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a78bfa;
+  margin-bottom: 3pt;
+}
+
+.band .meta {
+  font: 500 7.8pt var(--sans);
+  color: #a39cc4;
+  border-top: 1px solid rgba(196, 181, 253, 0.25);
+  padding-top: 8pt;
+}
+
+/* ─────────── Sections ─────────── */
+
+section { margin-bottom: 18pt; }
+
+h2 {
+  font: 600 7.8pt var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border-bottom: 1.5px solid var(--ink);
+  padding-bottom: 5pt;
+  margin: 0 0 10pt;
+  break-after: avoid;
+  display: flex;
+  justify-content: space-between;
+}
+
+h2 .aside { color: var(--muted); letter-spacing: 0.08em; }
+
+.lede { font: 400 11pt/1.55 var(--serif); color: var(--ink-2); }
+
+.plain { margin: 0; padding-left: 14pt; }
+.plain li { margin-bottom: 3pt; }
+.plain li::marker { color: var(--accent-2); }
+
+.keep { break-inside: avoid; }
+
+/* ─────────── Overview ─────────── */
+
+.stakes {
+  margin: 8pt 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6pt 14pt;
+}
+.stakes li {
+  font-size: 8.8pt;
+  color: var(--ink-2);
+  padding-left: 10pt;
+  border-left: 2pt solid var(--accent-3);
+}
+
+.views {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10pt;
+}
+
+.view {
+  border: 1px solid var(--rule);
+  border-radius: 8pt;
+  padding: 12pt 14pt;
+  break-inside: avoid;
+}
+
+.view .vid {
+  font: 600 6.8pt var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 3pt;
+}
+
+.view h3 { font: 600 13pt/1.2 var(--serif); margin: 0 0 3pt; }
+.view .holders { font-size: 7.8pt; color: var(--muted); margin-bottom: 6pt; }
+.view .vsum { font: 400 9.8pt/1.45 var(--serif); color: var(--ink-2); }
+
+.args { margin: 4pt 0 6pt; padding-left: 13pt; font-size: 8.6pt; color: var(--ink-2); }
+.args li { margin-bottom: 2pt; }
+.args li::marker { color: var(--accent-2); }
+
+.pressure {
+  font-size: 8pt;
+  color: var(--ink-2);
+  background: var(--tint);
+  border-radius: 5pt;
+  padding: 6pt 8pt;
+  margin: 0;
+}
+.pressure span {
+  font: 600 6.6pt var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-right: 6pt;
+}
+
+/* ─────────── Brief ─────────── */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8pt;
+}
+
+.tile {
+  border: 1px solid var(--rule);
+  border-radius: 8pt;
+  padding: 11pt 12pt 10pt;
+  break-inside: avoid;
+}
+
+.tfig {
+  font: 500 21pt/1.05 var(--serif);
+  color: var(--accent);
+  letter-spacing: -0.01em;
+  margin-bottom: 6pt;
+}
+.tfig.mid { font-size: 16pt; }
+.tfig.long { font-size: 12.5pt; line-height: 1.15; }
+
+.ttxt { font-size: 8.2pt; line-height: 1.42; color: var(--ink-2); }
+
+.ref {
+  font: 600 6.4pt var(--sans);
+  color: var(--accent);
+  margin-left: 2pt;
+}
+
+.point {
+  display: grid;
+  grid-template-columns: 22pt 1fr;
+  gap: 10pt;
+  padding: 10pt 0;
+  border-top: 1px solid var(--rule);
+  break-inside: avoid;
+}
+.point:first-of-type { border-top: 0; padding-top: 2pt; }
+
+.pn { font: 500 18pt/1 var(--serif); color: var(--accent-3); }
+
+.point h3 { font: 600 11.5pt/1.3 var(--serif); margin: 0 0 3pt; }
+.point .ov { font: 400 9.8pt/1.45 var(--serif); color: var(--ink-2); margin-bottom: 5pt; }
+
+.stats { margin: 0; padding: 0; list-style: none; }
+.stats li {
+  display: grid;
+  grid-template-columns: 74pt 1fr;
+  gap: 8pt;
+  align-items: baseline;
+  font-size: 8.5pt;
+  color: var(--ink-2);
+  padding: 2.5pt 0;
+}
+.stats .fig {
+  font: 600 9pt var(--sans);
+  color: var(--ink);
+  text-align: right;
+}
+.stats .fig.dot { color: var(--accent-3); }
+
+.push {
+  border-left: 2.5pt solid var(--accent-3);
+  padding: 2pt 0 2pt 11pt;
+  margin-bottom: 10pt;
+  break-inside: avoid;
+}
+.push .obj { font: 600 10pt/1.35 var(--serif); margin-bottom: 2pt; }
+.push .ans { font-size: 8.8pt; color: var(--ink-2); margin-bottom: 3pt; }
+
+.bib { margin: 0; padding: 0; list-style: none; }
+.bib li {
+  display: grid;
+  grid-template-columns: 16pt 1fr;
+  gap: 6pt;
+  padding: 4pt 0;
+  break-inside: avoid;
+}
+.bib .n { font: 600 7.6pt/1.9 var(--sans); color: var(--accent); }
+.bib .refx { font: 400 9pt/1.5 var(--serif); color: var(--ink-2); word-break: break-word; }
+</style></head><body><header class="band"><div class="kicker"><span class="mark">A</span>Research brief · Op-ed</div><h1>Should employers adopt a four-day work week?</h1><p class="sub"><span>Position</span>Employers that can should move to a 32-hour week at full pay: it holds output, cuts burnout and quits, and helps hiring.</p><div class="meta">~800 words · 5 sources · Dec 11, 2026</div></header>
+<section><h2>Key numbers</h2><div class="tiles">
+<div class="tile"><div class="tfig">−57%</div><div class="ttxt">Resignations at participating firms fell 57% compared with the year before the trial.<sup class="ref">1</sup></div></div>
+<div class="tile"><div class="tfig">92%</div><div class="ttxt">56 of 61 firms (92%) kept the four-day week after the trial ended.<sup class="ref">1</sup></div></div>
+<div class="tile"><div class="tfig">28%</div><div class="ttxt">28% of workers report burnout symptoms often or always.<sup class="ref">3</sup></div></div>
+<div class="tile"><div class="tfig">63%</div><div class="ttxt">63% of employers offering a four-day week said it made hiring easier.<sup class="ref">5</sup></div></div>
+<div class="tile"><div class="tfig">d = 0.42</div><div class="ttxt">Cutting hours produced a moderate improvement in well-being across 41 studies.<sup class="ref">2</sup></div></div>
+<div class="tile"><div class="tfig">+1.4%</div><div class="ttxt">Revenue held steady, rising 1.4% on average over the trial.<sup class="ref">1</sup></div></div>
+</div></section>
+<section><h2>Points you can make</h2>
+<article class="point"><div class="pn">1</div><div><h3>Output holds while people stop quitting</h3><p class="ov">In the largest trial, firms kept their revenue while resignations collapsed. That turnover saving is the clearest business case: replacing staff is expensive, and keeping them is cheap.</p><ul class="stats"><li><b class="fig">−57%</b><span>Resignations at participating firms fell 57% compared with the year before the trial.<sup class="ref">1</sup></span></li><li><b class="fig">+1.4%</b><span>Revenue held steady, rising 1.4% on average over the trial.<sup class="ref">1</sup></span></li><li><b class="fig">−65%</b><span>Sick days fell by about two-thirds among participating firms that tracked absences.<sup class="ref">1</sup></span></li></ul></div></article>
+<article class="point"><div class="pn">2</div><div><h3>Burnout is common and hours drive it</h3><p class="ov">Burnout is widespread at today&#x27;s average week, and the research links well-being gains to fewer total hours, not to a different calendar.</p><ul class="stats"><li><b class="fig">28%</b><span>28% of workers report burnout symptoms often or always.<sup class="ref">3</sup></span></li><li><b class="fig">41.2 hrs</b><span>Full-time employees work an average of 41.2 hours a week.<sup class="ref">3</sup></span></li><li><b class="fig">d = 0.42</b><span>Cutting hours produced a moderate improvement in well-being across 41 studies.<sup class="ref">2</sup></span></li></ul></div></article>
+<article class="point"><div class="pn">3</div><div><h3>Firms that try it keep it, and hire better</h3><p class="ov">Nearly every trial firm kept the policy afterwards, and employers who offer it report an easier time recruiting.</p><ul class="stats"><li><b class="fig">92%</b><span>56 of 61 firms (92%) kept the four-day week after the trial ended.<sup class="ref">1</sup></span></li><li><b class="fig">63%</b><span>63% of employers offering a four-day week said it made hiring easier.<sup class="ref">5</sup></span></li></ul></div></article>
+</section>
+<section><h2>Pushback to expect</h2>
+<div class="push"><p class="obj">Shops and clinics can&#x27;t cover their hours.</p><p class="ans">True for coverage-based work, so the case is strongest for output-based roles. Advocate voluntary adoption, not a mandate.</p><ul class="stats"><li><b class="fig">+20–25%</b><span>Owners of coverage-based businesses estimated they would need 20–25% more staff to keep the same opening hours.<sup class="ref">4</sup></span></li><li><b class="fig">4 months</b><span>A regional dental group dropped its pilot after four months, citing patient wait times.<sup class="ref">4</sup></span></li></ul></div>
+<div class="push"><p class="obj">Just compress the week instead.</p><p class="ans">Compressed long days add fatigue; the gains come from cutting hours.</p><ul class="stats"><li><b class="fig">4×10</b><span>Compressed 4×10 schedules raised end-of-day fatigue.<sup class="ref">2</sup></span></li></ul></div>
+</section>
+<section class="sources"><h2>Sources <span class="aside">Harvard</span></h2><ol class="bib"><li><span class="n">1</span><span class="refx">Example Institute for Work Research (2025) <em>Working Less, Producing More: A Two-Year Trial of the Four-Day Week</em>. Available at: https://example.org/sample/trial-report (Accessed: 11 December 2026).</span></li><li><span class="n">2</span><span class="refx">Okafor, M.L., Chen, D. and Raman, P. (2024) ‘Compressed Schedules and Employee Well-being: A Meta-analysis’, <em>Journal of Sample Occupational Studies</em>. Available at: https://doi.org/10.0000/sample.2024.001 (Accessed: 11 December 2026).</span></li><li><span class="n">3</span><span class="refx">Sample National Statistics Office (2025) <em>Labour Force Hours Survey, 2025 Release</em>. Available at: https://example.org/sample/hours-survey (Accessed: 11 December 2026).</span></li><li><span class="n">4</span><span class="refx">Ellis, J. (2025) ‘Small Businesses Say Shorter Weeks Strain Coverage’, <em>The Sample Gazette</em>. Available at: https://example.org/sample/news-small-business (Accessed: 11 December 2026).</span></li><li><span class="n">5</span><span class="refx">Sample HR Association (2025) <em>Recruiting in a Tight Market: Employer Survey 2025</em>. Available at: https://example.org/sample/recruiting-survey (Accessed: 11 December 2026).</span></li></ol></section></body></html>

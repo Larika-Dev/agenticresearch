@@ -1,0 +1,80 @@
+{
+  "search_log": [],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Working Less, Producing More: A Two-Year Trial of the Four-Day Week",
+      "url": "https://example.org/sample/trial-report",
+      "publisher": "Example Institute for Work Research",
+      "authors": [
+        "Example Institute for Work Research"
+      ],
+      "published": "2025-03",
+      "type": "report",
+      "stance": "supports",
+      "why": "Output and attrition figures.",
+      "access": "open"
+    },
+    {
+      "id": "S2",
+      "title": "Compressed Schedules and Employee Well-being: A Meta-analysis",
+      "url": "https://example.org/sample/meta-analysis",
+      "publisher": "Journal of Sample Occupational Studies",
+      "authors": [
+        "Maria L. Okafor",
+        "Daniel Chen",
+        "Priya Raman"
+      ],
+      "published": "2024-09-15",
+      "type": "peer-reviewed",
+      "stance": "mixed",
+      "why": "Hours vs days.",
+      "access": "open",
+      "doi": "10.0000/sample.2024.001"
+    },
+    {
+      "id": "S3",
+      "title": "Labour Force Hours Survey, 2025 Release",
+      "url": "https://example.org/sample/hours-survey",
+      "publisher": "Sample National Statistics Office",
+      "authors": [
+        "Sample National Statistics Office"
+      ],
+      "published": "2025",
+      "type": "government",
+      "stance": "neutral",
+      "why": "Baseline hours and burnout.",
+      "access": "open"
+    },
+    {
+      "id": "S4",
+      "title": "Small Businesses Say Shorter Weeks Strain Coverage",
+      "url": "https://example.org/sample/news-small-business",
+      "publisher": "The Sample Gazette",
+      "authors": [
+        "Jordan Ellis"
+      ],
+      "published": "2025-06-02",
+      "type": "news",
+      "stance": "challenges",
+      "why": "Pushback data.",
+      "access": "open"
+    },
+    {
+      "id": "S5",
+      "title": "Recruiting in a Tight Market: Employer Survey 2025",
+      "url": "https://example.org/sample/recruiting-survey",
+      "publisher": "Sample HR Association",
+      "authors": [
+        "Sample HR Association"
+      ],
+      "published": "2025-10",
+      "type": "report",
+      "stance": "supports",
+      "why": "Recruiting edge.",
+      "access": "open"
+    }
+  ],
+  "reserves": [],
+  "coverage_notes": "SAMPLE DATA: fictional sources at example.org."
+}

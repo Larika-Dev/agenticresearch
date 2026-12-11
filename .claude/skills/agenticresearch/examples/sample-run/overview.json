@@ -1,0 +1,52 @@
+{
+  "question": "Should employers move full-time staff to a four-day week, and if so, on what terms?",
+  "background": "SAMPLE DATA: fictional content for testing the renderer. Interest in shorter working weeks has grown since the pandemic, driven by burnout, tight labour markets and a wave of employer trials. The proposals differ widely: some cut hours at full pay (32 hours), others squeeze 40 hours into four longer days. Results so far come mostly from volunteer firms, and sectors that depend on staff being present face different trade-offs than office work.",
+  "stakes": [
+    "Worker health and retention",
+    "Productivity and labour costs",
+    "Customer-facing service coverage",
+    "Pressure for legislation versus voluntary adoption"
+  ],
+  "perspectives": [
+    {
+      "id": "P1",
+      "name": "Shorter weeks pay off",
+      "holders": "Trial organisers, many employees, some tech and professional-services firms",
+      "summary": "Cutting hours at full pay holds output steady while sharply reducing burnout and resignations. Firms that try it rarely go back.",
+      "arguments": [
+        "Output holds in most trials",
+        "Attrition and sick days fall",
+        "A recruiting edge in tight labour markets"
+      ],
+      "pressure_point": "Can volunteer-firm results carry over to firms that would never volunteer?"
+    },
+    {
+      "id": "P2",
+      "name": "Cut hours, not days",
+      "holders": "Occupational-health researchers, some unions",
+      "summary": "The benefits come from fewer total hours. Compressing 40 hours into four days adds fatigue, so policy should target hours, not the calendar.",
+      "arguments": [
+        "Long days raise fatigue and error rates",
+        "Reduced hours drive the well-being gains",
+        "Flexibility over which hours matters most"
+      ],
+      "pressure_point": "Who pays for fewer hours at the same salary?"
+    },
+    {
+      "id": "P3",
+      "name": "Costly for many employers",
+      "holders": "Small-business groups, some economists",
+      "summary": "For coverage-based work such as clinics, shops and restaurants, a shorter week means more hires, not more focus, and early productivity gains may fade.",
+      "arguments": [
+        "Coverage jobs need more staff",
+        "Gains may be novelty effects",
+        "Mandates would hit small firms hardest"
+      ],
+      "pressure_point": "If it works for some firms, why not let it spread voluntarily where it fits?"
+    }
+  ],
+  "open_questions": [
+    "Do gains persist beyond two years?",
+    "What happens in sectors that have not yet run trials?"
+  ]
+}

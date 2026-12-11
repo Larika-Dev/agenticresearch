@@ -1,0 +1,57 @@
+{
+  "reader": "B",
+  "notes": [
+    {
+      "source_id": "S2",
+      "status": "read",
+      "replacement": null,
+      "summary": "Meta-analysis of 41 studies (about 18,000 workers).",
+      "claims": [
+        {
+          "id": "S2-C1",
+          "text": "Cutting hours produced a moderate improvement in well-being across 41 studies.",
+          "figure": "d = 0.42",
+          "quote": "(sample)",
+          "location": "(sample)",
+          "kind": "statistic",
+          "importance": 3
+        },
+        {
+          "id": "S2-C2",
+          "text": "Compressed 4×10 schedules raised end-of-day fatigue.",
+          "figure": "4×10",
+          "quote": "(sample)",
+          "location": "(sample)",
+          "kind": "finding",
+          "importance": 3
+        }
+      ]
+    },
+    {
+      "source_id": "S4",
+      "status": "read",
+      "replacement": null,
+      "summary": "Reporting on small businesses that tried shorter weeks.",
+      "claims": [
+        {
+          "id": "S4-C1",
+          "text": "Owners of coverage-based businesses estimated they would need 20–25% more staff to keep the same opening hours.",
+          "figure": "+20–25%",
+          "quote": "(sample)",
+          "location": "(sample)",
+          "kind": "statistic",
+          "importance": 3
+        },
+        {
+          "id": "S4-C2",
+          "text": "A regional dental group dropped its pilot after four months, citing patient wait times.",
+          "figure": "4 months",
+          "quote": "(sample)",
+          "location": "(sample)",
+          "kind": "fact",
+          "importance": 2
+        }
+      ]
+    }
+  ]
+}

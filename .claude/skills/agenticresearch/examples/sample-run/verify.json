@@ -1,0 +1,12 @@
+{
+  "checked": "2026-12-11",
+  "drop": [
+    "S5-C2"
+  ],
+  "fix": {
+    "S1-C4": {
+      "text": "Sick days fell by about two-thirds among participating firms that tracked absences.",
+      "figure": "−65%"
+    }
+  }
+}

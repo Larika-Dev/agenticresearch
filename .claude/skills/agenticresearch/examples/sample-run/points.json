@@ -1,0 +1,57 @@
+{
+  "position": "Employers that can should move to a 32-hour week at full pay: it holds output, cuts burnout and quits, and helps hiring.",
+  "headline_stats": [
+    "S1-C1",
+    "S1-C3",
+    "S3-C2",
+    "S5-C1",
+    "S2-C1",
+    "S1-C2"
+  ],
+  "points": [
+    {
+      "title": "Output holds while people stop quitting",
+      "overview": "In the largest trial, firms kept their revenue while resignations collapsed. That turnover saving is the clearest business case: replacing staff is expensive, and keeping them is cheap.",
+      "stats": [
+        "S1-C1",
+        "S1-C2",
+        "S1-C4"
+      ]
+    },
+    {
+      "title": "Burnout is common and hours drive it",
+      "overview": "Burnout is widespread at today's average week, and the research links well-being gains to fewer total hours, not to a different calendar.",
+      "stats": [
+        "S3-C2",
+        "S3-C1",
+        "S2-C1"
+      ]
+    },
+    {
+      "title": "Firms that try it keep it, and hire better",
+      "overview": "Nearly every trial firm kept the policy afterwards, and employers who offer it report an easier time recruiting.",
+      "stats": [
+        "S1-C3",
+        "S5-C1",
+        "S5-C2"
+      ]
+    }
+  ],
+  "pushback": [
+    {
+      "objection": "Shops and clinics can't cover their hours.",
+      "answer": "True for coverage-based work, so the case is strongest for output-based roles. Advocate voluntary adoption, not a mandate.",
+      "stats": [
+        "S4-C1",
+        "S4-C2"
+      ]
+    },
+    {
+      "objection": "Just compress the week instead.",
+      "answer": "Compressed long days add fatigue; the gains come from cutting hours.",
+      "stats": [
+        "S2-C2"
+      ]
+    }
+  ]
+}

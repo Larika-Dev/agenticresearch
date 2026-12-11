@@ -1,0 +1,45 @@
+{
+  "checked": "2026-12-11",
+  "results": [
+    {
+      "id": "S1",
+      "url": "https://example.org/sample/trial-report",
+      "verdict": "live",
+      "action": "kept",
+      "new_url": null,
+      "replaced_with": null
+    },
+    {
+      "id": "S2",
+      "url": "https://example.org/sample/meta-analysis",
+      "verdict": "live",
+      "action": "kept",
+      "new_url": null,
+      "replaced_with": null
+    },
+    {
+      "id": "S3",
+      "url": "https://example.org/sample/hours-survey",
+      "verdict": "live",
+      "action": "kept",
+      "new_url": null,
+      "replaced_with": null
+    },
+    {
+      "id": "S4",
+      "url": "https://example.org/sample/news-small-business",
+      "verdict": "live",
+      "action": "kept",
+      "new_url": null,
+      "replaced_with": null
+    },
+    {
+      "id": "S5",
+      "url": "https://example.org/sample/recruiting-survey",
+      "verdict": "live",
+      "action": "kept",
+      "new_url": null,
+      "replaced_with": null
+    }
+  ]
+}

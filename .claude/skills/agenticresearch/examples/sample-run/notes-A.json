@@ -1,0 +1,101 @@
+{
+  "reader": "A",
+  "notes": [
+    {
+      "source_id": "S1",
+      "status": "read",
+      "replacement": null,
+      "summary": "Two-year trial of 32-hour weeks at full pay across 61 firms.",
+      "claims": [
+        {
+          "id": "S1-C1",
+          "text": "Resignations at participating firms fell 57% compared with the year before the trial.",
+          "figure": "−57%",
+          "quote": "(sample)",
+          "location": "(sample)",
+          "kind": "statistic",
+          "importance": 3
+        },
+        {
+          "id": "S1-C2",
+          "text": "Revenue held steady, rising 1.4% on average over the trial.",
+          "figure": "+1.4%",
+          "quote": "(sample)",
+          "location": "(sample)",
+          "kind": "statistic",
+          "importance": 3
+        },
+        {
+          "id": "S1-C3",
+          "text": "56 of 61 firms (92%) kept the four-day week after the trial ended.",
+          "figure": "92%",
+          "quote": "(sample)",
+          "location": "(sample)",
+          "kind": "statistic",
+          "importance": 3
+        },
+        {
+          "id": "S1-C4",
+          "text": "Sick days fell by about two-thirds during the trial.",
+          "figure": "−65%",
+          "quote": "(sample)",
+          "location": "(sample)",
+          "kind": "statistic",
+          "importance": 2
+        }
+      ]
+    },
+    {
+      "source_id": "S3",
+      "status": "read",
+      "replacement": null,
+      "summary": "Official national survey of hours worked.",
+      "claims": [
+        {
+          "id": "S3-C1",
+          "text": "Full-time employees work an average of 41.2 hours a week.",
+          "figure": "41.2 hrs",
+          "quote": "(sample)",
+          "location": "(sample)",
+          "kind": "statistic",
+          "importance": 2
+        },
+        {
+          "id": "S3-C2",
+          "text": "28% of workers report burnout symptoms often or always.",
+          "figure": "28%",
+          "quote": "(sample)",
+          "location": "(sample)",
+          "kind": "statistic",
+          "importance": 3
+        }
+      ]
+    },
+    {
+      "source_id": "S5",
+      "status": "read",
+      "replacement": null,
+      "summary": "Survey of 1,200 HR managers.",
+      "claims": [
+        {
+          "id": "S5-C1",
+          "text": "63% of employers offering a four-day week said it made hiring easier.",
+          "figure": "63%",
+          "quote": "(sample)",
+          "location": "(sample)",
+          "kind": "statistic",
+          "importance": 3
+        },
+        {
+          "id": "S5-C2",
+          "text": "Job ads mentioning a four-day week drew roughly twice as many applicants.",
+          "figure": "2×",
+          "quote": "(sample)",
+          "location": "(sample)",
+          "kind": "statistic",
+          "importance": 2
+        }
+      ]
+    }
+  ]
+}
