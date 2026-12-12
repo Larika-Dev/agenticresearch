@@ -23,6 +23,7 @@ Leave optional fields out, or set them to `null`. Do not invent values to fill t
   "citation_style": "chicago",        // "apa" | "mla" | "chicago" | "harvard" | "ieee"
   "audience": "general readers of a major newspaper",
   "angle": null,
+  "models": "opus",                   // "opus" | "balanced" (Link Checker, Readers, Verifier on Sonnet)
   "position": {                        // null until the user picks a view
     "id": "P2",                        // "P#" | "balanced" | "custom"
     "name": "Repeal frees housing",
@@ -109,11 +110,27 @@ After ③ Link Checker runs, `sources.json` is the cleaned list. The scout's ori
 
 `verdict`: live | dead | soft-404 | moved | paywalled | mismatch | bot-blocked-but-live.
 `action`: kept | url-updated | replaced.
-`linkcheck.json` is internal: it never appears in the brief.
+`linkcheck.json` is internal: it never appears in the brief. When `arx.py probe --auto` finds every source slot clean, the script writes it itself with `"auto": true` and no agent runs.
+
+---
+
+## cache/ (written by `arx.py fetch`)
+
+`cache/<id>.txt` holds each source's text, one paragraph per line, so `P<n>` from `arx.py stats` is line n. PDFs are also kept as `cache/<id>.pdf`. `cache/index.json` records, for each id: `ok`, `kind` (html | pdf), `via` (direct | archive), `paragraphs`, `chars` or a `reason` when the download failed. Every agent after the link check reads sources from here, not the web.
+
+## quotecheck.json (written by `arx.py quotecheck`)
+
+```json
+{"pass": ["S1-C1", "…"], "fail": [{"id": "S2-C4", "why": "figure digits not in quote"}], "nocache": ["S6-C2"]}
+```
+
+A claim passes when its quote appears in the cached source (tolerating ellipses and PDF line noise) and contains the figure's digits. The Verifier checks only failures, cache misses and the top headline stats. It is internal.
 
 ---
 
 ## notes-A.json / notes-B.json (written by ④ / ⑤ Readers)
+
+Quotes are copied character-for-character from `cache/<id>.txt`; `arx.py quotecheck` matches them by script.
 
 ```json
 {

@@ -6,7 +6,10 @@ Subcommands
   render-overview  build overview.pdf, the uncited briefing on the main views
   position         record the view to argue (--view P2), or --balanced / --custom "..."
   split            assign sources/reserves to Reader A and Reader B
-  probe            HTTP-probe every source + reserve URL (status, redirects, soft-404 signals) -> probe.json
+  probe            HTTP-probe every source + reserve URL -> probe.json; --auto settles clean runs without an agent
+  fetch            download each source once into cache/<id>.txt (HTML or PDF text, archive fallback)
+  stats            list a cached source's numeric sentences for the readers
+  quotecheck       script check of cited quotes and figures against the cache -> quotecheck.json
   check            validate an agent's output before the next phase starts
   render           build the concise research brief (<slug>.pdf) and brief.md
 
@@ -116,6 +119,7 @@ def cmd_init(a):
         "audience": audience,
         "angle": a.angle or None,
         "position": None,
+        "models": a.models,
         "created": today,
         "slug": slug,
         "run_dir": str(run_dir),
@@ -273,6 +277,47 @@ def _probe_once(sid, url, timeout, ua):
     return res
 
 
+def wayback_available(url, timeout=15):
+    """Return the closest Wayback Machine snapshot URL for url, or None."""
+    api = "https://archive.org/wayback/available?url=" + urllib.parse.quote(url, safe="")
+    try:
+        req = urllib.request.Request(api, headers={"User-Agent": HONEST_UA})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            snap = (json.load(r).get("archived_snapshots") or {}).get("closest") or {}
+        return snap.get("url") if snap.get("available") else None
+    except Exception:
+        return None
+
+
+def auto_linkcheck(run, data, results):
+    """Settle the link check without an agent when every source slot is clean.
+
+    Bot-blocked slots (401/403/429) count as live when the Wayback Machine holds a snapshot.
+    Returns the list of source IDs that still need the Link Checker agent.
+    """
+    by_id = {r["id"]: r for r in results}
+    needs, rows = [], []
+    for s in as_list(data.get("sources")):
+        r = by_id.get(s["id"]) or {}
+        verdict = "live"
+        if r.get("suspect"):
+            if set(r.get("signals") or []) == {"bot-blocked"} and wayback_available(s["url"]):
+                verdict = "bot-blocked-but-live"
+            else:
+                needs.append(s["id"])
+                continue
+        rows.append({"id": s["id"], "url": s["url"], "verdict": verdict, "action": "kept",
+                     "new_url": None, "replaced_with": None})
+    if needs:
+        return needs
+    shutil.copyfile(run / "sources.json", run / "sources.scout.json")
+    clean = {r["id"] for r in results if not r.get("suspect")}
+    data["reserves"] = [x for x in as_list(data.get("reserves")) if x.get("id") in clean]
+    write_json(run / "sources.json", data)
+    write_json(run / "linkcheck.json", {"checked": dt.date.today().isoformat(), "auto": True, "results": rows})
+    return []
+
+
 def cmd_probe(a):
     run = Path(a.run_dir).resolve()
     data = load_json(run / "sources.json")
@@ -291,6 +336,255 @@ def cmd_probe(a):
             print("      error: " + r["error"])
     suspects = sum(1 for r in results if r["suspect"])
     print("\n%d URLs probed, %d suspect → %s" % (len(results), suspects, run / "probe.json"))
+    if a.auto:
+        needs = auto_linkcheck(run, data, results)
+        if needs:
+            print("AGENT NEEDED: " + ", ".join(needs))
+        else:
+            print("AUTO-PASS: every source slot is live; linkcheck.json written, no Link Checker agent needed")
+
+
+# ───────────────────────────── fetch cache ─────────────────────────────
+
+BLOCK_TAGS = r"p|div|br|li|ul|ol|h[1-6]|tr|table|section|article|blockquote|pre|figcaption|caption|dd|dt"
+
+
+def html_to_paragraphs(raw):
+    raw = re.sub(r"(?is)<(script|style|noscript|svg|template|nav|header|footer|aside|form|button)\b.*?</\1>", " ", raw)
+    raw = re.sub(r"(?s)<!--.*?-->", " ", raw)
+    raw = re.sub(r"(?i)<(?:/?(?:%s))\b[^>]*>" % BLOCK_TAGS, "\n", raw)
+    raw = re.sub(r"(?i)</t[dh]>", " \t ", raw)
+    raw = html.unescape(re.sub(r"(?s)<[^>]+>", " ", raw))
+    paras = [re.sub(r"[ \t ]+", " ", p).strip() for p in raw.split("\n")]
+    return [p for p in paras if len(p) > 1]
+
+
+def text_to_paragraphs(raw):
+    raw = raw.replace("\r", "").replace("­", "").replace("\f", "\n\n")
+    raw = re.sub(r"(\w)-\n(\w)", r"\1\2", raw)
+    out = []
+    for block in re.split(r"\n\s*\n", raw):
+        p = re.sub(r"\s+", " ", block).strip()
+        if len(p) > 1:
+            out.append(p)
+    return out
+
+
+def pdf_to_text(path):
+    """Best-effort PDF text with whatever exists: pdftotext, pypdf, or macOS PDFKit."""
+    if shutil.which("pdftotext"):
+        r = subprocess.run(["pdftotext", "-enc", "UTF-8", str(path), "-"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=120)
+        if r.stdout.strip():
+            return r.stdout.decode("utf-8", "replace")
+    try:
+        from pypdf import PdfReader
+        return "\n\n".join((pg.extract_text() or "") for pg in PdfReader(str(path)).pages)
+    except Exception:
+        pass
+    swift = SKILL_DIR / "scripts" / "pdftext.swift"
+    if sys.platform == "darwin" and shutil.which("swift") and swift.exists():
+        r = subprocess.run(["swift", str(swift), str(path)], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=240)
+        if r.stdout.strip():
+            return r.stdout.decode("utf-8", "replace")
+    return ""
+
+
+def _get(url, ua, timeout):
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept": "text/html,application/pdf;q=0.9,*/*;q=0.8"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            body = r.read(25_000_000)
+            return (body, (r.headers.get("Content-Type") or "").split(";")[0].strip().lower()) if body else None
+    except Exception:
+        return None
+
+
+def download(url, timeout):
+    """GET url with a browser UA, then an honest UA, then the raw Wayback copy. Returns (bytes, ctype, via) or None."""
+    for ua in (UA, HONEST_UA):
+        got = _get(url, ua, timeout)
+        if got:
+            return got + ("direct",)
+    snap = wayback_available(url)
+    if snap:
+        got = _get(re.sub(r"(/web/\d+)/", r"\1id_/", snap, count=1), HONEST_UA, timeout)
+        if got:
+            return got + ("archive",)
+    return None
+
+
+def fetch_one(run, s, timeout):
+    sid, url = s.get("id"), s.get("url")
+    cache = run / "cache"
+    got = download(url, timeout)
+    if not got:
+        return {"id": sid, "ok": False, "reason": "download failed (direct and archive)"}
+    body, ctype, via = got
+    is_pdf = "pdf" in ctype or body[:5] == b"%PDF-"
+    if is_pdf:
+        pdf_path = cache / (sid + ".pdf")
+        pdf_path.write_bytes(body)
+        paras = text_to_paragraphs(pdf_to_text(pdf_path))
+    else:
+        paras = html_to_paragraphs(body.decode("utf-8", "replace"))
+    text_out = "\n".join(paras)[:600_000]
+    if len(text_out) < 400:
+        return {"id": sid, "ok": False, "kind": "pdf" if is_pdf else "html", "via": via,
+                "reason": "too little text extracted (%d chars)" % len(text_out)}
+    (cache / (sid + ".txt")).write_text(text_out, encoding="utf-8")
+    return {"id": sid, "ok": True, "kind": "pdf" if is_pdf else "html", "via": via,
+            "paragraphs": text_out.count("\n") + 1, "chars": len(text_out), "path": str(cache / (sid + ".txt"))}
+
+
+def cmd_fetch(a):
+    run = Path(a.run_dir).resolve()
+    (run / "cache").mkdir(exist_ok=True)
+    data = load_json(run / "sources.json")
+    items = as_list(data.get("sources")) + ([] if a.no_reserves else as_list(data.get("reserves")))
+    if a.ids:
+        want = set(a.ids.split(","))
+        items = [s for s in items if s.get("id") in want]
+    if a.url:
+        if len(items) != 1:
+            die("--url needs exactly one source in --ids", 2)
+        items = [dict(items[0], url=a.url)]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        rows = list(pool.map(lambda s: fetch_one(run, s, a.timeout), items))
+    index = load_json(run / "cache" / "index.json", required=False) or {}
+    index.update({r["id"]: r for r in rows})
+    write_json(run / "cache" / "index.json", index)
+    for r in rows:
+        short = r["ok"] and r["kind"] == "html" and r["chars"] < 12000
+        print("%-4s %s%s" % (r["id"], ("ok   %s via %s, %d paragraphs" % (r["kind"], r["via"], r["paragraphs"])) if r["ok"]
+                             else "MISS " + r["reason"],
+                             "  SHORT: may be a landing page; if the full document is elsewhere, re-run "
+                             "fetch --ids %s --url <document url>" % r["id"] if short else ""))
+    missing = [r["id"] for r in rows if not r["ok"]]
+    print("\ncached %d/%d → %s%s" % (len(rows) - len(missing), len(rows), run / "cache",
+                                     ("\nreaders must WebFetch: " + ", ".join(missing)) if missing else ""))
+
+
+NUM_SENT = re.compile(r"\d")
+STAT_HINT = re.compile(r"[%$€£]|\bpercent\b|\bper cent\b|\bmillion\b|\bbillion\b|\btrillion\b|\btimes\b|\bhalf\b|"
+                       r"\b\d+ (?:in|out of) \d+\b|\b\d[\d,]{2,}\b|\b\d+\.\d+\b", re.I)
+
+
+def cmd_stats(a):
+    """Print the numbered sentences of a cached source: a compact menu for the readers."""
+    run = Path(a.run_dir).resolve()
+    path = run / "cache" / (a.source_id + ".txt")
+    if not path.exists():
+        die("no cache for %s; WebFetch it instead" % a.source_id, 1)
+    seen, shown = set(), 0
+    for n, para in enumerate(path.read_text(encoding="utf-8").split("\n"), 1):
+        for sent in re.split(r"(?<=[.!?])\s+(?=[A-Z“\"(])", para):
+            sent = sent.strip()
+            if not (20 <= len(sent) <= 420) or not NUM_SENT.search(sent) or not STAT_HINT.search(sent):
+                continue
+            key = sent.lower()
+            if key in seen:
+                continue
+            seen.add(key)
+            print("P%d: %s" % (n, sent))
+            shown += 1
+            if shown >= a.limit:
+                print("… (limit %d reached; grep the cache for more)" % a.limit)
+                return
+
+
+def norm(s):
+    s = text(s).lower()
+    for a_, b_ in (("‘", "'"), ("’", "'"), ("“", '"'), ("”", '"'), ("–", "-"), ("—", "-"),
+                   ("−", "-"), (" ", " "), ("­", ""), ("ﬁ", "fi"), ("ﬂ", "fl")):
+        s = s.replace(a_, b_)
+    s = re.sub(r"(\w)- (\w)", r"\1\2", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def quote_found(quote, haystack):
+    q = norm(quote).strip(" .\"'")
+    if not q:
+        return False
+    if q in haystack:
+        return True
+    parts = [p.strip(" .\"'") for p in re.split(r"\.\.\.|…|\[[^\]]*\]", q) if len(p.split()) >= 3]
+    pos = 0
+    for p in parts:
+        i = haystack.find(p, pos)
+        if i < 0:
+            return all(shingle_match(p_, haystack) or p_ in haystack for p_ in parts)
+        pos = i + len(p)
+    return bool(parts)
+
+
+def shingle_match(q, haystack, n=5, need=0.8):
+    """Tolerate page headers, line numbers or hyphenation spliced into a quote by PDF extraction:
+    pass when 5-word runs found in the source cover most of the quote's words."""
+    flat = lambda t: re.sub(r"[^\w ]", "", t.replace("-", ""))
+    w, hay = flat(q).split(), flat(haystack)
+    if len(w) < n + 2:
+        return False
+    covered = [False] * len(w)
+    for i in range(len(w) - n + 1):
+        if " ".join(w[i:i + n]) in hay:
+            covered[i:i + n] = [True] * n
+    return sum(covered) / len(w) >= need
+
+
+def figure_digits(fig):
+    return [d for d in re.findall(r"\d+(?:\.\d+)?", text(fig).replace(",", "")) if d not in ("0",)]
+
+
+def cmd_quotecheck(a):
+    """Deterministic first pass for the Verifier: is each cited quote verbatim in the cached source,
+    and do the figure's digits appear in that quote? Writes quotecheck.json."""
+    run = Path(a.run_dir).resolve()
+    p = load_json(run / "points.json")
+    ids = []
+    for cid in _points_refs(p):
+        if cid not in ids:
+            ids.append(cid)
+    claims = {}
+    for r in ("A", "B"):
+        d = load_json(run / ("notes-%s.json" % r), required=False) or {}
+        for n in as_list(d.get("notes")):
+            for c in as_list(n.get("claims")):
+                claims[c.get("id")] = dict(c, source_id=n.get("source_id"))
+    texts, out = {}, {"pass": [], "fail": [], "nocache": []}
+    for cid in ids:
+        c = claims.get(cid)
+        if not c:
+            continue
+        sid = c["source_id"]
+        if sid not in texts:
+            f = run / "cache" / (sid + ".txt")
+            texts[sid] = norm(f.read_text(encoding="utf-8")) if f.exists() else None
+        hay = texts[sid]
+        if hay is None:
+            out["nocache"].append(cid)
+            continue
+        qn = norm(c.get("quote")).replace(",", "")
+        digits_ok = all(dg in qn for dg in figure_digits(c.get("figure")))
+        found = quote_found(c.get("quote"), hay)
+        if found and digits_ok:
+            out["pass"].append(cid)
+        elif not found:
+            out["fail"].append({"id": cid, "sid": sid, "why": "quote not found in cache"})
+        else:
+            out["fail"].append({"id": cid, "sid": sid, "why": "figure digits not in quote"})
+    for sid in {f["sid"] for f in out["fail"]}:
+        n_ok = sum(1 for cid in out["pass"] if claims[cid]["source_id"] == sid)
+        n_bad = sum(1 for f in out["fail"] if f["sid"] == sid and f["why"].startswith("quote"))
+        if n_bad >= 3 and n_bad > n_ok:
+            for f in out["fail"]:
+                if f["sid"] == sid and f["why"].startswith("quote"):
+                    f["why"] = "cache likely holds a landing page, not the cited document: check the live page"
+    for f in out["fail"]:
+        f.pop("sid", None)
+    write_json(run / "quotecheck.json", out)
+    headline = [c for c in as_list(p.get("headline_stats")) if c in claims][:3]
+    print("quotecheck: %d pass, %d fail, %d without cache → %s" % (len(out["pass"]), len(out["fail"]), len(out["nocache"]), run / "quotecheck.json"))
+    print("verifier scope: %s" % ", ".join(sorted({f["id"] for f in out["fail"]} | set(out["nocache"]) | set(headline), key=lambda x: (source_num(x.split("-")[0]), x))))
 
 
 # ───────────────────────────── check ─────────────────────────────
@@ -1204,6 +1498,8 @@ def main():
     s.add_argument("--style", choices=STYLES)
     s.add_argument("--audience")
     s.add_argument("--angle")
+    s.add_argument("--models", default="opus", choices=("opus", "balanced"),
+                   help="opus: every agent on Opus (default); balanced: routine agents on Sonnet")
     s.add_argument("--root", default="research", help="parent folder for runs (default ./research)")
     s.set_defaults(fn=cmd_init)
 
@@ -1222,7 +1518,26 @@ def main():
     s = sub.add_parser("probe", help="HTTP-probe every source and reserve URL")
     s.add_argument("run_dir")
     s.add_argument("--timeout", type=float, default=20)
+    s.add_argument("--auto", action="store_true", help="write linkcheck.json itself when every source slot is clean")
     s.set_defaults(fn=cmd_probe)
+
+    s = sub.add_parser("fetch", help="download each source once into cache/<id>.txt for every later agent")
+    s.add_argument("run_dir")
+    s.add_argument("--ids", help="comma-separated ids to (re)fetch, e.g. S3,R1")
+    s.add_argument("--no-reserves", action="store_true")
+    s.add_argument("--url", help="cache this URL for the single --ids source (e.g. the report behind a landing page)")
+    s.add_argument("--timeout", type=float, default=40)
+    s.set_defaults(fn=cmd_fetch)
+
+    s = sub.add_parser("stats", help="list the numeric sentences of a cached source (P<n> = paragraph)")
+    s.add_argument("run_dir")
+    s.add_argument("source_id")
+    s.add_argument("--limit", type=int, default=120)
+    s.set_defaults(fn=cmd_stats)
+
+    s = sub.add_parser("quotecheck", help="script check: cited quotes verbatim in the cache, figures in quotes")
+    s.add_argument("run_dir")
+    s.set_defaults(fn=cmd_quotecheck)
 
     s = sub.add_parser("check", help="validate agent output for a pipeline stage")
     s.add_argument("run_dir")
